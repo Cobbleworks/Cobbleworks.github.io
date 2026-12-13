@@ -694,17 +694,17 @@
         }
       ],
       "release": {
-        "tag": "v1.0.4",
-        "published": "2026-09-01T22:51:59Z",
-        "url": "https://github.com/Cobbleworks/Area-Rewind-Plugin/releases/tag/v1.0.4",
+        "tag": "v1.0.5",
+        "published": "2026-11-22T09:18:48Z",
+        "url": "https://github.com/Cobbleworks/Area-Rewind-Plugin/releases/tag/v1.0.5",
         "asset": {
-          "name": "Area-Rewind-1.0.4.jar",
-          "browser_download_url": "https://github.com/Cobbleworks/Area-Rewind-Plugin/releases/download/v1.0.4/Area-Rewind-1.0.4.jar",
-          "size": 289539
+          "name": "Area-Rewind-1.0.5.jar",
+          "browser_download_url": "https://github.com/Cobbleworks/Area-Rewind-Plugin/releases/download/v1.0.5/Area-Rewind-1.0.5.jar",
+          "size": 299142
         },
-        "summary": "Area Rewind v1.0.4 fixes validation of disabled per-player settings."
+        "summary": "Area Rewind 1.0.5 loads backup blocks and entities on demand, reducing memory use at startup."
       },
-      "docs": "https://github.com/Cobbleworks/Area-Rewind-Plugin/blob/v1.0.4/README.md"
+      "docs": "https://github.com/Cobbleworks/Area-Rewind-Plugin/blob/v1.0.5/README.md"
     },
     {
       "slug": "blockfolk",
@@ -736,6 +736,10 @@
         {
           "title": "In-game administration",
           "copy": "Configure skins, equipment, names, dialog, inventories, routes, and behavior without hand-editing YAML"
+        },
+        {
+          "title": "Multi-NPC scenes",
+          "copy": "Coordinate NPCs in scripted scenes and give players tasks such as delivering items or reaching a location."
         },
         {
           "title": "Saved NPC poses",
@@ -859,17 +863,17 @@
         }
       ],
       "release": {
-        "tag": "v1.6.0",
-        "published": "2026-10-03T14:49:23Z",
-        "url": "https://github.com/Cobbleworks/Blockfolk-NPC-Plugin/releases/tag/v1.6.0",
+        "tag": "v2.0.0",
+        "published": "2026-12-08T09:32:20Z",
+        "url": "https://github.com/Cobbleworks/Blockfolk-NPC-Plugin/releases/tag/v2.0.0",
         "asset": {
-          "name": "Blockfolk-1.6.0.jar",
-          "browser_download_url": "https://github.com/Cobbleworks/Blockfolk-NPC-Plugin/releases/download/v1.6.0/Blockfolk-1.6.0.jar",
-          "size": 760679
+          "name": "Blockfolk-2.0.0.jar",
+          "browser_download_url": "https://github.com/Cobbleworks/Blockfolk-NPC-Plugin/releases/download/v2.0.0/Blockfolk-2.0.0.jar",
+          "size": 1297169
         },
-        "summary": "Blockfolk 1.6.0 adds shared shops in the vanilla trading screen and an Open Shop behaviour action, building on the custom ability shapes, triggers, and effects added in 1.5.0."
+        "summary": "Blockfolk 2.0.0 adds multi-NPC scenes, player tasks and NPC zones, and improves chunk loading and routing."
       },
-      "docs": "https://github.com/Cobbleworks/Blockfolk-NPC-Plugin/blob/v1.6.0/README.md"
+      "docs": "https://github.com/Cobbleworks/Blockfolk-NPC-Plugin/blob/v2.0.0/README.md"
     },
     {
       "slug": "blood-moon",
@@ -1130,7 +1134,7 @@
       "optional": [],
       "first_command": "/jukebox play",
       "first_copy": "Add your NBS songs to the configured song library and open the folder-aware browser.",
-      "notes": "NoteBlockAPI must be installed separately. Signs can toggle, pulse, or ignore redstone. Custom song-bound records preserve their identity through persistent item data.",
+      "notes": "Install NoteBlockAPI separately. Signs can toggle, pulse, or ignore vanilla redstone power. Custom song-bound records retain their song across restarts.",
       "status": "released",
       "license": "MIT",
       "features": [
@@ -1151,8 +1155,8 @@
           "copy": "Toggle, pulse, or ignore external redstone power"
         },
         {
-          "title": "Area redstone triggers",
-          "copy": "Levers, buttons, plates, and dust near a sign trigger it, so one switch can drive several signs"
+          "title": "Vanilla redstone rules",
+          "copy": "Power signs like redstone lamps, directly or through the block they are mounted on."
         },
         {
           "title": "Now-playing controls",
@@ -1185,6 +1189,10 @@
         {
           "title": "Block lifecycle support",
           "copy": "Custom record playback resumes after a restart or chunk reload and follows player or hopper insertion and removal"
+        },
+        {
+          "title": "Targeted background music",
+          "copy": "Play or stop music for selected players from the console, command blocks, or NPC scenes."
         }
       ],
       "screenshots": [
@@ -1203,21 +1211,14 @@
         {
           "headers": ["Command", "Description"],
           "rows": [
-            [
-              "/jukebox play",
-              "Open the personal song browser and playback controls"
-            ],
+            ["/jukebox play", "Open the personal song browser and playback controls"],
             ["/jukebox play <path or title>", "Start a song directly"],
             ["/jukebox stop", "Stop personal playback"],
-            [
-              "/jukebox disc <player> <path or title>",
-              "Create a persistent physical record for an indexed song"
-            ],
+            ["/jukebox playfor <player or selector> <song> [--loop]", "Play a song for selected players"],
+            ["/jukebox stopfor <player or selector>", "Stop personal playback for selected players"],
+            ["/jukebox disc <player> <path or title>", "Create a persistent physical record for an indexed song"],
             ["/jukebox reload", "Rescan the song library"],
-            [
-              "/jukebox list-signs",
-              "List registered jukebox signs and their locations"
-            ]
+            ["/jukebox list-signs", "List registered jukebox signs and their locations"]
           ]
         }
       ],
@@ -1226,26 +1227,11 @@
           "headers": ["Permission", "Description", "Default"],
           "rows": [
             ["customjukebox.play", "Use personal playback", "true"],
-            [
-              "customjukebox.sign.place",
-              "Create and configure jukebox signs",
-              "op"
-            ],
-            [
-              "customjukebox.disc.create",
-              "Create song-bound custom records",
-              "op"
-            ],
-            [
-              "customjukebox.disc.use",
-              "Insert and play custom records in jukebox blocks",
-              "true"
-            ],
-            [
-              "customjukebox.admin",
-              "Reload songs and list registered signs",
-              "op"
-            ]
+            ["customjukebox.play.others", "Use targeted playback and stop commands", "op"],
+            ["customjukebox.sign.place", "Create and configure jukebox signs", "op"],
+            ["customjukebox.disc.create", "Create song-bound custom records", "op"],
+            ["customjukebox.disc.use", "Insert and play custom records in jukebox blocks", "true"],
+            ["customjukebox.admin", "Reload songs and list registered signs", "op"]
           ]
         }
       ],
@@ -1275,17 +1261,17 @@
         }
       ],
       "release": {
-        "tag": "v1.2.0",
-        "published": "2026-10-04T19:09:06Z",
-        "url": "https://github.com/Cobbleworks/Custom-Jukebox-Plugin/releases/tag/v1.2.0",
+        "tag": "v1.9.0",
+        "published": "2026-12-04T20:35:29Z",
+        "url": "https://github.com/Cobbleworks/Custom-Jukebox-Plugin/releases/tag/v1.9.0",
         "asset": {
-          "name": "Custom-Jukebox-1.2.0.jar",
-          "browser_download_url": "https://github.com/Cobbleworks/Custom-Jukebox-Plugin/releases/download/v1.2.0/Custom-Jukebox-1.2.0.jar",
-          "size": 83032
+          "name": "Custom-Jukebox-1.9.0.jar",
+          "browser_download_url": "https://github.com/Cobbleworks/Custom-Jukebox-Plugin/releases/download/v1.9.0/Custom-Jukebox-1.9.0.jar",
+          "size": 101555
         },
-        "summary": "Custom Jukebox v1.2.0 adds area redstone triggers for signs and a now-playing control with progress, pause, volume, shuffle, and queueing."
+        "summary": "Custom Jukebox 1.9.0 adds targeted playback and stop commands. Jukebox signs now follow vanilla redstone rules."
       },
-      "docs": "https://github.com/Cobbleworks/Custom-Jukebox-Plugin/blob/v1.2.0/README.md"
+      "docs": "https://github.com/Cobbleworks/Custom-Jukebox-Plugin/blob/v1.9.0/README.md"
     },
     {
       "slug": "hookshot",
@@ -1294,143 +1280,48 @@
       "category": "Movement",
       "categories": ["gameplay"],
       "headline": "Find a new way across.",
-      "description": "Turn a fishing rod into a grappling hook with per-player range, pull speed, and effects.",
-      "java": 17,
-      "platform": "Spigot / Paper",
-      "target": "1.20.1",
-      "documented_range": "1.19+",
+      "description": "Swing, reel in, and steer through the air with a wearable, dual-hook Grapple Harness.",
+      "java": 25,
+      "platform": "Paper",
+      "target": "26.2",
+      "documented_range": "26.2+",
       "required": [],
       "optional": [],
-      "first_command": "/hookshot",
-      "first_copy": "Enable grappling mode, hold a fishing rod, and cast toward a block within your configured range.",
-      "notes": "Block grappling pulls the player to the hook. Catching a non-player living entity pulls it toward the player. Range, speed, boost, sound, and particles can be adjusted per player.",
+      "first_command": "/hookshot help",
+      "first_copy": "Craft a Grapple Harness or have an operator grant one. Wear it in the leggings slot and right-click with a sword to fire a hook. Hold Sneak to reel in.",
+      "notes": "Wear the harness in the leggings slot. Hooks anchor to blocks, mobs, or vehicles; gas powers reeling and mid-air bursts. Folia is not supported.",
       "status": "released",
       "license": "MIT",
       "features": [
         {
-          "title": "Toggle Mode",
-          "copy": "Each player independently enables or disables grappling hook mode - casting while disabled behaves as a normal fishing rod with no side effects"
+          "title": "Wearable Grapple Harness",
+          "copy": "Keep both hands free while wearing the harness in the leggings slot."
         },
         {
-          "title": "Block Grappling",
-          "copy": "When the hook lands on a block within range, the player is pulled toward that position immediately with velocity proportional to their configured pull speed and vertical boost"
+          "title": "Dual hooks",
+          "copy": "Anchor to blocks, mobs, or vehicles; fire a new hook to replace the oldest when both slots are occupied."
         },
         {
-          "title": "Entity Grappling",
-          "copy": "When the hook catches a non-player living entity (mob, animal, etc.), the entity is pulled toward the player - useful for mob retrieval and custom gameplay scenarios"
+          "title": "Rope physics",
+          "copy": "Swing, reel in, steer in the air, and retain momentum after release."
         },
         {
-          "title": "Configurable Hook Velocity",
-          "copy": "Adjustable throw multiplier (1.0-5.0) controls how fast and far the hook travels through the air before landing"
+          "title": "Gas-powered movement",
+          "copy": "Use gas to reel in or burst through the air. Refill on the ground."
         },
         {
-          "title": "Configurable Pull Speed",
-          "copy": "Adjustable pull speed (0.5-5.0) controls how quickly the player is moved toward the hook landing point"
-        },
-        {
-          "title": "Vertical Boost",
-          "copy": "Optional upward momentum (0.0-1.5) added to the pull direction, helping players clear ledges and obstacles naturally"
-        },
-        {
-          "title": "Range Limit",
-          "copy": "Each player has a maximum hook range (10-100 blocks set by the server); pulls beyond that range are cancelled with an informational message"
-        },
-        {
-          "title": "Pull Cooldown",
-          "copy": "A 250 ms gap is enforced between consecutive pulls to prevent rubber-banding or velocity stacking"
-        },
-        {
-          "title": "Sound Feedback",
-          "copy": "Optional pull sound (ENTITY_ENDER_DRAGON_FLAP) played at the player's location, toggleable per player"
-        },
-        {
-          "title": "Particle Trail",
-          "copy": "Optional CLOUD particle burst spawned at the player's location on pull, toggleable per player"
-        },
-        {
-          "title": "Persistent Settings",
-          "copy": "All per-player data is written to plugins/Hookshot/playerdata.yml on every change and on server shutdown, and reloaded on every player join"
-        },
-        {
-          "title": "Reset Command",
-          "copy": "Restores all personal settings to the server-configured defaults in a single command"
+          "title": "Momentum-based combat",
+          "copy": "The harness extends sword reach and rewards melee strikes at high speed."
         }
       ],
-      "screenshots": [
-        {
-          "src": "/assets/screenshots/hookshot-1.webp",
-          "full": "/assets/screenshots/hookshot-1-large.webp",
-          "caption": "Jungle House Climbing"
-        },
-        {
-          "src": "/assets/screenshots/hookshot-2.webp",
-          "full": "/assets/screenshots/hookshot-2-large.webp",
-          "caption": "Range Configuration"
-        }
-      ],
+      "screenshots": [],
       "commands": [
         {
           "headers": ["Command", "Permission", "Description"],
           "rows": [
-            [
-              "/hookshot",
-              "hookshot.use",
-              "Toggle grappling hook mode on or off (shorthand for toggle)"
-            ],
-            [
-              "/hookshot toggle",
-              "hookshot.use",
-              "Toggle grappling hook mode on or off"
-            ],
-            [
-              "/hookshot range <value>",
-              "hookshot.settings",
-              "Set your hook range in blocks - must be within server min/max"
-            ],
-            [
-              "/hookshot speed <value>",
-              "hookshot.settings",
-              "Set your pull speed - controls how fast you are pulled to the hook"
-            ],
-            [
-              "/hookshot boost <value>",
-              "hookshot.settings",
-              "Set your vertical boost - upward momentum applied on every pull"
-            ],
-            [
-              "/hookshot velocity <value>",
-              "hookshot.settings",
-              "Set your hook throw velocity - controls how far the hook is launched"
-            ],
-            [
-              "/hookshot sound",
-              "hookshot.settings",
-              "Toggle your personal sound effects on or off"
-            ],
-            [
-              "/hookshot particles",
-              "hookshot.settings",
-              "Toggle your personal particle effects on or off"
-            ],
-            [
-              "/hookshot reset",
-              "hookshot.use",
-              "Reset all your settings to the current server default values"
-            ],
-            [
-              "/hookshot info",
-              "hookshot.use",
-              "Display all of your current hookshot settings in chat"
-            ]
-          ]
-        },
-        {
-          "headers": ["Subcommand", "Suggested values"],
-          "rows": [
-            ["range", "10, 20, 30, 50, 100"],
-            ["speed", "1.0, 1.5, 2.0, 2.5, 3.0"],
-            ["boost", "0.0, 0.3, 0.5, 0.8, 1.0"],
-            ["velocity", "1.0, 1.5, 2.0, 3.0, 4.0"]
+            ["/hookshot help", "—", "Show harness controls"],
+            ["/hookshot give [player] [amount]", "hookshot.give", "Give up to 64 harnesses"],
+            ["/hookshot reload", "hookshot.reload", "Reload the configuration and recipe"]
           ]
         }
       ],
@@ -1438,21 +1329,10 @@
         {
           "headers": ["Permission", "Description", "Default"],
           "rows": [
-            [
-              "hookshot.use",
-              "Use the grappling hook and run /hookshot toggle, /hookshot reset, /hookshot info",
-              "true"
-            ],
-            [
-              "hookshot.settings",
-              "Adjust personal settings with /hookshot range, speed, boost, velocity, sound, particles",
-              "true"
-            ],
-            [
-              "hookshot.admin",
-              "Administrative access to hookshot features",
-              "op"
-            ]
+            ["hookshot.use", "Use a worn harness", "true"],
+            ["hookshot.give", "Give harnesses", "op"],
+            ["hookshot.reload", "Reload the configuration", "op"],
+            ["hookshot.admin", "Grants hookshot.give and hookshot.reload", "op"]
           ]
         }
       ],
@@ -1460,72 +1340,27 @@
         {
           "headers": ["Key", "Default", "Description"],
           "rows": [
-            [
-              "default-range",
-              "30.0",
-              "Starting hook range in blocks for new players"
-            ],
-            ["pull-speed", "2.0", "Default pull speed multiplier"],
-            [
-              "vertical-boost",
-              "0.3",
-              "Default upward momentum added to the pull vector"
-            ],
-            [
-              "hook-velocity-multiplier",
-              "2.0",
-              "Default hook throw speed multiplier"
-            ],
-            ["play-sound", "true", "Whether sound is enabled by default"],
-            [
-              "show-particles",
-              "true",
-              "Whether particles are enabled by default"
-            ]
-          ]
-        },
-        {
-          "headers": ["Key", "Default", "Description"],
-          "rows": [
-            ["min-range", "10.0", "Minimum range a player may set (blocks)"],
-            ["max-range", "100.0", "Maximum range a player may set (blocks)"],
-            ["min-pull-speed", "0.5", "Minimum pull speed a player may set"],
-            ["max-pull-speed", "5.0", "Maximum pull speed a player may set"],
-            [
-              "min-vertical-boost",
-              "0.0",
-              "Minimum vertical boost (0 = no upward assist)"
-            ],
-            [
-              "max-vertical-boost",
-              "1.5",
-              "Maximum vertical boost a player may set"
-            ],
-            [
-              "min-hook-velocity",
-              "1.0",
-              "Minimum hook throw velocity a player may set"
-            ],
-            [
-              "max-hook-velocity",
-              "5.0",
-              "Maximum hook throw velocity a player may set"
-            ]
+            ["hooks.range", "40.0", "Maximum firing distance"],
+            ["hooks.max-hooks", "2", "Maximum simultaneous hooks"],
+            ["rope.reel-speed", "0.8", "Maximum reeling speed"],
+            ["gas.capacity", "100.0", "Maximum gas supply"],
+            ["gas.burst-enabled", "true", "Enable the mid-air gas burst"],
+            ["controls.release-on-sneak-release", "true", "Release hooks when Sneak is released after reeling"]
           ]
         }
       ],
       "release": {
-        "tag": "v1.0.1",
-        "published": "2026-09-01T21:02:22Z",
-        "url": "https://github.com/Cobbleworks/Hookshot-Plugin/releases/tag/v1.0.1",
+        "tag": "v1.7.0",
+        "published": "2026-11-19T08:59:29Z",
+        "url": "https://github.com/Cobbleworks/Hookshot-Plugin/releases/tag/v1.7.0",
         "asset": {
-          "name": "Hookshot-1.0.1.jar",
-          "browser_download_url": "https://github.com/Cobbleworks/Hookshot-Plugin/releases/download/v1.0.1/Hookshot-1.0.1.jar",
-          "size": 17485
+          "name": "Hookshot-1.7.0.jar",
+          "browser_download_url": "https://github.com/Cobbleworks/Hookshot-Plugin/releases/download/v1.7.0/Hookshot-1.7.0.jar",
+          "size": 51859
         },
-        "summary": "Hookshot v1.0.1 corrects release metadata and standardizes Java packaging."
+        "summary": "Hookshot 1.7.0 adds extended sword reach and hit particles to the Grapple Harness."
       },
-      "docs": "https://github.com/Cobbleworks/Hookshot-Plugin/blob/v1.0.1/README.md"
+      "docs": "https://github.com/Cobbleworks/Hookshot-Plugin/blob/v1.7.0/README.md"
     },
     {
       "slug": "map-revealer",
